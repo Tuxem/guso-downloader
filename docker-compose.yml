@@ -1,0 +1,13 @@
+services:
+  guso-downloader:
+    build: .
+    volumes:
+      # Session navigateur (créée sur l'hôte avec le mode interactif)
+      - ./guso_session:/app/guso_session
+      # Dossier de destination des PDFs
+      - ./telechargements_guso:/app/telechargements_guso
+    command: >
+      python guso_downloader.py
+      --docker
+      --date-debut 01/01/2000
+      --date-fin 31/12/2099
